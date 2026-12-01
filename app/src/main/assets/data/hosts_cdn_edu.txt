@@ -1,0 +1,26 @@
+# Global CDN & Edge Networks
+www.cloudflare.com
+one.one.one.one
+cdnjs.cloudflare.com
+cdn.jsdelivr.net
+unpkg.com
+www.fastly.com
+www.akamai.com
+d1.awsstatic.com
+aws.amazon.com
+azure.microsoft.com
+cloud.google.com
+storage.googleapis.com
+# Global Education & Developer Portals
+www.wikipedia.org
+en.wikipedia.org
+ar.wikipedia.org
+www.khanacademy.org
+www.coursera.org
+www.edx.org
+github.com
+raw.githubusercontent.com
+stackoverflow.com
+developer.mozilla.org
+www.w3schools.com
+scholar.google.com

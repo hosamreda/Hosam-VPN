@@ -1,0 +1,48 @@
+# YouTube & Video Streaming
+m.youtube.com
+www.youtube.com
+youtubei.googleapis.com
+i.ytimg.com
+yt3.ggpht.com
+youtu.be
+redirector.googlevideo.com
+fonts.googleapis.com
+play.googleapis.com
+vimeo.com
+player.vimeo.com
+www.dailymotion.com
+www.twitch.tv
+static-cdn.jtvnw.net
+# TikTok & Short Video
+m.tiktok.com
+www.tiktok.com
+v16-webapp.tiktok.com
+sf16-scmcdn-va.ibytedtos.com
+p16-sign-va.tiktokcdn.com
+api16-normal-c-useast1a.tiktokv.com
+# Social Media (WhatsApp / Meta / X / Telegram)
+www.whatsapp.net
+g.whatsapp.net
+web.whatsapp.com
+m.facebook.com
+www.facebook.com
+static.xx.fbcdn.net
+graph.facebook.com
+www.instagram.com
+i.instagram.com
+scontent.cdninstagram.com
+x.com
+abs.twimg.com
+web.telegram.org
+www.snapchat.com
+www.linkedin.com
+www.reddit.com
+# Gaming Bundles
+www.pubgmobile.com
+ff.garena.com
+store.steampowered.com
+cdn.cloudflare.steamstatic.com
+www.epicgames.com
+www.callofduty.com
+www.roblox.com
+www.riotgames.com

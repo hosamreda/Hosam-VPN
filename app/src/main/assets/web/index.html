@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hosam Reda VPN v3.0 — المنظومة العالمية الذكية</title>
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div class="m-shell">
+    <!-- Top Header with New HR Custom Shield Logo -->
+    <header class="m-header">
+      <div class="m-brand">
+        <img src="icon.png" alt="Hosam Reda VPN" class="m-logo" />
+        <div>
+          <h1>Hosam Reda <span class="m-badge">VPN v3.0</span></h1>
+          <small id="hdrNetMini">جاري قراءة الشبكة...</small>
+        </div>
+      </div>
+      <div class="m-hdr-btns">
+        <button class="m-ibtn" id="themeBtn" title="الوضع الفاتح / الداكن">☀️</button>
+        <button class="m-ibtn" id="levelBtn" title="وضع المبتدئ / المحترف">🔥</button>
+      </div>
+    </header>
+
+    <!-- Urgent Bundle Exhaustion Kill-Switch Lockdown Banner -->
+    <div class="lockdown-banner hidden" id="lockdownBanner">
+      <div class="ld-title">🛑 إنذار عاجل — تم إيقاف الإنترنت تلقائياً لحماية رصيدك الأساسي!</div>
+      <div class="ld-msg" id="lockdownMsgTxt">نفدت كوتة الباقة المحددة أو توقف هوست الباقة.</div>
+      <div class="m-row2" style="margin-top:8px;">
+        <button class="m-btn emerald" id="extendQuotaBtn">➕ تمديد الحد (+250 MB)</button>
+        <button class="m-btn danger" id="releaseLockdownBtn">🔓 فك القفل وإغلاق الـ VPN</button>
+      </div>
+    </div>
+
+    <!-- Main Scrollable Content -->
+    <main class="m-main" id="mMain">
+
+      <!-- ============ TAB 1: HOME ============ -->
+      <section class="m-tab-view" id="tabHome">
+        <div class="orb-card" id="orbCard">
+          <div class="orb-status-row">
+            <span class="pill-st" id="connPill">غير متصل</span>
+            <span class="pill-core" id="corePill">XRAY + SING-BOX</span>
+            <span class="pill-st ok-pill" id="bundleLockPill">🛡️ حماية الرصيد</span>
+          </div>
+
+          <button class="power-orb" id="mainPowerOrb">
+            <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+              <line x1="12" y1="2" x2="12" y2="12"></line>
+            </svg>
+            <span id="orbActionTxt">اتصال ذكي</span>
+          </button>
+
+          <div class="orb-ip" id="orbExitIp" dir="ltr">اتصال مباشر</div>
+          <div class="orb-sub" id="orbSubTxt">اضغط الدائرة للاتصال بأسرع سيرفر متوافق أو شغّل محوّل الباقات</div>
+
+          <div class="speed-strip">
+            <div class="sp-box"><span>↓ التحميل</span><strong id="spDown" dir="ltr">0 KB/s</strong></div>
+            <div class="sp-box"><span>↑ الرفع</span><strong id="spUp" dir="ltr">0 KB/s</strong></div>
+            <div class="sp-box"><span>📊 الجلسة</span><strong id="spSess" dir="ltr">0 MB</strong></div>
+          </div>
+
+          <!-- Post-Connection Instant Smart Switch Bar (Fastest & Country Compatible with Active Purpose!) -->
+          <div class="switch-bar hidden" id="activeSwitchBar">
+            <div class="sb-head">
+              <span>⚡ التبديل الذكي الفوري (متوافق 100% مع غرضك الحالي)</span>
+              <small id="compatCountLbl">0 متوافق</small>
+            </div>
+            <div class="m-row2">
+              <button class="m-btn cyan" id="switchFastestBtn">⚡ تبديل لأسرع سيرفر</button>
+              <div class="country-switch-wrap">
+                <select id="switchCountrySel"><option value="">🌍 اختر دولة متوافقة...</option></select>
+                <button class="m-btn emerald sm" id="switchCountryBtn">تبديل</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Power Cards -->
+        <div class="quick-grid">
+          <button class="q-card-btn emerald" id="homeFailoverBtn">
+            <span class="qc-ic">⚡</span>
+            <div><strong>تبديل صامت (4 خوادم)</strong><small>توزيع حمل متوافق بدون انقطاع</small></div>
+          </button>
+          <button class="q-card-btn cyan" id="homeGoAcademyBtn">
+            <span class="qc-ic">🎓</span>
+            <div><strong>أكاديمية البروتوكولات</strong><small>دليل VLESS/VMess/Ports للطلاب</small></div>
+          </button>
+        </div>
+
+        <!-- Eco-Battery & Strict Quota Kill-Switch Guard Card -->
+        <div class="m-card quota-card" id="quotaGuardCard">
+          <div class="mc-head">
+            <span class="mc-title">🛡️ حارس نفاد الباقة ومنع السحب من الرصيد الأساسي</span>
+            <span class="m-chip ok-chip" id="battChip">🔋 --%</span>
+          </div>
+          <div class="quota-stats-row">
+            <span>المستهلك: <strong id="qUsedTxt">0 MB</strong> / <strong id="qLimitTxt">500 MB</strong></span>
+            <span id="qSavedTxt" style="color:var(--emerald);">وفّرت 0 MB</span>
+          </div>
+          <div class="m-prog"><div class="m-prog-fill" id="quotaProgFill"></div></div>
+          <div class="chips-scroll" style="margin-top:6px;">
+            <button class="m-chip-btn q-preset" data-mb="250">250 MB</button>
+            <button class="m-chip-btn q-preset" data-mb="500">500 MB</button>
+            <button class="m-chip-btn q-preset" data-mb="1024">1 GB</button>
+            <button class="m-chip-btn q-preset" data-mb="2048">2 GB</button>
+            <button class="m-chip-btn q-preset" data-mb="5120">5 GB</button>
+          </div>
+          <div class="m-checks" style="margin-top:6px;">
+            <label><input type="checkbox" id="chkAutoKillQuota" checked /> 🛑 إيقاف الإنترنت فوراً (Kill-Switch) عند اكتمال الحد لمنع سحب الرصيد</label>
+            <label><input type="checkbox" id="chkBundleDropGuard" checked /> 🔍 مراقبة هوست الباقة وإيقاف النت تلقائياً عند انقطاع/انتهاء الباقة</label>
+            <label><input type="checkbox" id="chkBlockIpv6" checked /> 🔒 حظر تسريب IPv6 داخل النفق (أكبر سبب للسحب من الرصيد الأساسي!)</label>
+            <label><input type="checkbox" id="chkStrictBundle" checked /> 🎯 قصر الاتصال على الخوادم المتوافقة مع SNI/WS فقط في وضع الباقات</label>
+          </div>
+        </div>
+
+        <!-- Global Sub-Package Converter (Universal for All Students Worldwide!) -->
+        <div class="m-card pkg-hero-card">
+          <div class="mc-head">
+            <span class="mc-title">🎯 محوّل الباقات العالمي (فيديو / سوشيال / ألعاب / مخصّص)</span>
+            <span class="m-chip ok-chip">عالمي 🌍</span>
+          </div>
+          <p class="m-muted">اختر نوع الباقة في أي شبكة بالعالم — سيختبر البرنامج أفضل هوست مفتوح، يفعّل <b>قفل منع سحب الرصيد + حظر IPv6</b>، ويختار سيرفراً متوافقاً مع طريقة الباقة فقط!</p>
+          <div class="chips-scroll" id="pkgPillsRow">
+            <button class="m-chip-btn active pkg-pill" data-pkg="video">📺 باقة الفيديو (YouTube)</button>
+            <button class="m-chip-btn pkg-pill" data-pkg="short_video">🎵 تيك توك (TikTok)</button>
+            <button class="m-chip-btn pkg-pill" data-pkg="social">💬 سوشيال (Social)</button>
+            <button class="m-chip-btn pkg-pill" data-pkg="gaming">🎮 ألعاب (Gaming)</button>
+            <button class="m-chip-btn pkg-pill" data-pkg="global_cdn">☁️ CDN عالمي</button>
+            <button class="m-chip-btn pkg-pill" data-pkg="custom">🔧 هوست مخصّص</button>
+          </div>
+          <div class="m-field hidden" id="customPkgHostBox">
+            <label>أدخل هوست الباقة أو شبكتك المخصّص:</label>
+            <input type="text" id="customPkgHostInp" dir="ltr" placeholder="مثال: m.youtube.com أو host.yourisp.com" />
+          </div>
+          <div class="m-row2">
+            <button class="m-btn miracle" id="runPkgBypassBtn">🎯 تشغيل وتحويل الباقة الآن!</button>
+            <button class="m-btn outline" id="prepPkgBypassBtn">🔍 فحص وتجهيز فقط</button>
+          </div>
+          <div class="hidden" id="pkgProgBox">
+            <div style="font-size:11.5px;margin-bottom:4px;" id="pkgStepTxt">جاري التحليل...</div>
+            <div class="m-prog"><div class="m-prog-fill" id="pkgProgFill"></div></div>
+          </div>
+          <div class="hidden" id="pkgResultBox">
+            <div class="m-note-box" id="pkgVerdictTxt"></div>
+            <div class="m-stack" id="pkgTestsList" style="margin-top:6px;"></div>
+            <div class="m-sci-box" id="pkgSciNote"></div>
+          </div>
+        </div>
+
+        <!-- Verified Quick-Pick Hosts (1-Click Accurate SNI/Host Selection!) -->
+        <div class="m-card">
+          <div class="mc-head">
+            <span class="mc-title">⚡ الهوستات الاختيارية السريعة الموثّقة (1-Click SNI/Host)</span>
+            <span class="m-chip" id="activeSniMiniChip">بدون حقن</span>
+          </div>
+          <p class="m-muted">اضغط أي هوست موثّق بالأسفل لتعيينه فوراً كـ SNI/Host وتفعيل وضع الحقن الآمن:</p>
+          <div class="quick-hosts-grid" id="quickHostsGrid"></div>
+        </div>
+
+        <!-- Live Android Network Telemetry -->
+        <div class="m-card">
+          <div class="mc-title">📡 بيانات شبكتك الحالية</div>
+          <div class="info-grid">
+            <div class="ig-item"><span>🏢 الشبكة / المزوّد</span><strong id="netCarrier">--</strong></div>
+            <div class="ig-item"><span>📶 نوع الاتصال</span><strong id="netType">--</strong></div>
+            <div class="ig-item"><span>🛰️ DNS المحلي</span><strong id="netDns" dir="ltr">--</strong></div>
+            <div class="ig-item"><span>📏 MTU الأمثل</span><strong id="netMtu" dir="ltr">1400</strong></div>
+          </div>
+        </div>
+
+        <!-- Advanced SNI / DPI Injection Drawer -->
+        <div class="m-card pro-only">
+          <div class="mc-head" id="toggleSniDrawer">
+            <span class="mc-title">💉 إعدادات الحقن وتخطي الـ DPI اليدوية</span>
+            <span class="m-chip" id="sniModeChip">الوضع الأصلي</span>
+          </div>
+          <div class="sni-drawer" id="sniDrawerBody">
+            <div class="seg-row">
+              <button class="seg-btn active" id="modeNativeBtn">🟢 الوضع الأصلي</button>
+              <button class="seg-btn" id="modeInjectBtn">💉 حقن SNI / Host</button>
+            </div>
+            <div class="m-field"><label>SNI / Bug Host</label><input type="text" id="cfgSni" dir="ltr" placeholder="مثال: m.youtube.com أو www.cloudflare.com" /></div>
+            <div class="m-field"><label>Host Header (فارغ = نسخ الـ SNI)</label><input type="text" id="cfgHost" dir="ltr" placeholder="اختياري" /></div>
+            <div class="m-field"><label>Clean CDN IP (اختياري)</label><input type="text" id="cfgCdnIp" dir="ltr" placeholder="مثال: 104.16.132.229" /></div>
+            <div class="m-row2">
+              <div class="m-field"><label>DNS أساسي (1)</label><input type="text" id="cfgDns1" dir="ltr" value="1.1.1.1" /></div>
+              <div class="m-field"><label>حد الباقة (MB)</label><input type="number" id="cfgQuotaLimit" dir="ltr" value="500" min="50" /></div>
+            </div>
+            <div class="m-checks">
+              <label><input type="checkbox" id="cfgFragment" /> ✂️ تفعيل TLS Fragment (4-10 بايت)</label>
+              <label><input type="checkbox" id="cfgNoise" /> 🌫️ تفعيل DPI Noise</label>
+              <label><input type="checkbox" id="cfgHttp1Alpn" checked /> ⚡ فرض ALPN http/1.1</label>
+              <label><input type="checkbox" id="cfgDirectIp" checked /> 🚀 الاتصال بالـ IP المحفوظ (تقليل DNS)</label>
+              <label><input type="checkbox" id="cfgAdBlock" checked /> 🚫 حظر الإعلانات والمتتبّعات</label>
+              <label><input type="checkbox" id="cfgBgBlock" checked /> 🧊 حظر تحديثات الخلفية المهدِرة للكوتة</label>
+              <label><input type="checkbox" id="cfgBlockQuic" checked /> 📉 حظر UDP:443 لتوفير الباقة</label>
+            </div>
+            <button class="m-btn primary" id="saveSniCfgBtn">💾 حفظ وتطبيق الإعدادات</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2: SERVERS + PRE-SCAN PROTOCOL & PORT FILTER ============ -->
+      <section class="m-tab-view hidden" id="tabServers">
+        <div class="m-card">
+          <div class="mc-head">
+            <span class="mc-title">🚀 فحص السيرفرات السريع (اختر البروتوكول والبورت قبل الفحص!)</span>
+            <span class="m-chip ok-chip" id="srvOnlineCountChip">0 شغال</span>
+          </div>
+
+          <!-- Pre-scan Protocol Selector -->
+          <div class="filter-group">
+            <label class="fg-label">1. اختر البروتوكول المطلوب (لتسريع الفحص وإخراج عدد أكبر من المفضل):</label>
+            <div class="chips-wrap" id="scanProtoChips">
+              <button class="m-chip-btn active sp-chip" data-proto="ALL">الكل</button>
+              <button class="m-chip-btn sp-chip" data-proto="VLESS">VLESS</button>
+              <button class="m-chip-btn sp-chip" data-proto="VLESS_WS">VLESS-WS (للباقات)</button>
+              <button class="m-chip-btn sp-chip" data-proto="REALITY">REALITY</button>
+              <button class="m-chip-btn sp-chip" data-proto="VMESS">VMess</button>
+              <button class="m-chip-btn sp-chip" data-proto="TROJAN">Trojan</button>
+              <button class="m-chip-btn sp-chip" data-proto="SHADOWSOCKS">Shadowsocks</button>
+              <button class="m-chip-btn sp-chip" data-proto="HYSTERIA2">Hysteria2</button>
+            </div>
+          </div>
+
+          <!-- Pre-scan Port Selector -->
+          <div class="filter-group">
+            <label class="fg-label">2. اختر البورت قبل الفحص (اختياري — اتركه «الكل» أو حدد بورتاتك):</label>
+            <div class="chips-wrap" id="scanPortChips">
+              <button class="m-chip-btn active sport-chip" data-port="ALL">الكل</button>
+              <button class="m-chip-btn sport-chip" data-port="443">443</button>
+              <button class="m-chip-btn sport-chip" data-port="80">80</button>
+              <button class="m-chip-btn sport-chip" data-port="8080">8080</button>
+              <button class="m-chip-btn sport-chip" data-port="8443">8443</button>
+              <button class="m-chip-btn sport-chip" data-port="2053">2053</button>
+              <button class="m-chip-btn sport-chip" data-port="2083">2083</button>
+              <button class="m-chip-btn sport-chip" data-port="2087">2087</button>
+              <button class="m-chip-btn sport-chip" data-port="2096">2096</button>
+            </div>
+            <div class="m-row2" style="margin-top:6px;">
+              <div class="m-field">
+                <label>بورت مخصّص (مثل 8880 أو 2082,2086)</label>
+                <input type="text" id="scanCustomPortInp" dir="ltr" placeholder="اختياري" />
+              </div>
+              <div class="m-field">
+                <label>عدد السيرفرات المستهدف</label>
+                <select id="scanTargetSel">
+                  <option value="40">40 سيرفر (سريع)</option>
+                  <option value="80" selected>80 سيرفر (متوازن)</option>
+                  <option value="150">150 سيرفر (ضخم)</option>
+                  <option value="300">300 سيرفر (أقصى عدد)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="m-checks">
+            <label><input type="checkbox" id="chkForceRescan" /> 🔄 إعادة فحص السيرفرات القديمة أيضاً (Force All)</label>
+          </div>
+
+          <div class="m-row2">
+            <button class="m-btn miracle" id="huntFetchBtn">🚀 جلب وفحص بالمواصفات</button>
+            <button class="m-btn primary" id="huntSavedBtn">⚡ فحص المحفوظ فقط</button>
+          </div>
+          <button class="m-btn danger hidden" id="stopHuntBtn">⏹️ إيقاف الفحص</button>
+
+          <div id="scanStatusBox" class="scan-prog-box">
+            <div class="mc-head" style="font-size:11.5px;">
+              <span id="scanPhaseTxt">اختر البروتوكول والبورت واضغط «جلب وفحص»</span>
+              <strong id="scanNumTxt">0/0</strong>
+            </div>
+            <div class="m-prog"><div class="m-prog-fill" id="scanProgFill"></div></div>
+          </div>
+        </div>
+
+        <!-- Import Custom URI Box -->
+        <div class="m-card">
+          <div class="mc-head"><span class="mc-title">📥 استيراد روابط سيرفرات (VLESS / VMess / Trojan / Hy2 / SS)</span></div>
+          <div class="m-row-in">
+            <input type="text" id="importUriInp" dir="ltr" placeholder="الصق رابط vless:// أو vmess:// أو رابط اشتراك..." />
+            <button class="m-btn cyan sm" id="importUriBtn">إضافة</button>
+          </div>
+        </div>
+
+        <!-- Server List View Filters -->
+        <div class="chips-scroll" id="srvViewFilterRow">
+          <button class="m-chip-btn active sv-flt" data-f="online">🟢 الشغّال فقط</button>
+          <button class="m-chip-btn sv-flt" data-f="bundle">🎯 متوافق مع الباقات</button>
+          <button class="m-chip-btn sv-flt" data-f="fav">⭐ المفضلة</button>
+          <button class="m-chip-btn sv-flt" data-f="all">📋 الكل</button>
+        </div>
+
+        <div class="m-stack" id="serversListBox"></div>
+      </section>
+
+      <!-- ============ TAB 3: STUDENT PROTOCOL ACADEMY & DPI RADAR ============ -->
+      <section class="m-tab-view hidden" id="tabAcademy">
+        <div class="m-card">
+          <div class="mc-head">
+            <span class="mc-title">🎓 أكاديمية البروتوكولات والبورتات للطلاب</span>
+            <span class="m-chip ok-chip">عملي + أمثلة</span>
+          </div>
+          <p class="m-muted">تعرّف على خصائص كل بروتوكول، متى تستخدمه، وهل يناسب تحويل الباقات أم لا — واضغط زر <b>«🔎 فحص هذا البروتوكول»</b> في أي بطاقة لتجربته عملياً فوراً!</p>
+          <div class="m-stack" id="academyProtocolsBox"></div>
+        </div>
+
+        <div class="m-card">
+          <div class="mc-title">🔌 دليل البورتات (Ports) ووسائل النقل (Transports)</div>
+          <div class="m-stack" id="academyPortsBox"></div>
+          <div class="mc-title" style="margin-top:10px;">🚚 وسائل النقل (WebSocket / XHTTP / HTTPUpgrade / gRPC)</div>
+          <div class="m-stack" id="academyTransportsBox"></div>
+        </div>
+
+        <!-- DPI Radar + Offline AI -->
+        <div class="m-card">
+          <div class="mc-head">
+            <span class="mc-title">📡 رادار تشريح الشبكة والـ DPI (عالمي)</span>
+            <button class="m-btn cyan sm" id="runDpiBtn">فحص الآن</button>
+          </div>
+          <div class="m-note-box" id="dpiSummaryTxt">اضغط «فحص الآن» لاختبار UDP/TCP DNS وQUIC والبورتات وSNI Fragment.</div>
+          <div class="m-stack" id="dpiTestsList"></div>
+        </div>
+
+        <div class="m-card">
+          <div class="mc-title">🤖 المساعد التعليمي (بدون إنترنت)</div>
+          <div class="chips-scroll">
+            <button class="m-chip-btn ai-q" data-q="ليه كان بيسحب من الرصيد الأساسي في باقة اليوتيوب؟">🛡️ ليه كان بيسحب رصيد؟</button>
+            <button class="m-chip-btn ai-q" data-q="ما الفرق بين VLESS و VMess و REALITY و Hysteria2؟">🎓 مقارنة البروتوكولات</button>
+            <button class="m-chip-btn ai-q" data-q="إزاي أسرّع الفحص وأطلع سيرفرات أكتر؟">⚡ تسريع الفحص</button>
+          </div>
+          <div class="chat-box" id="aiChatBox"></div>
+          <div class="m-row-in">
+            <input type="text" id="aiInp" placeholder="اكتب سؤالك عن البروتوكولات أو الباقات..." />
+            <button class="m-btn primary sm" id="aiSendBtn">إرسال</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TAB 4: GLOBAL HOSTS, DNS, CDN & PAYLOAD BUILDER ============ -->
+      <section class="m-tab-view hidden" id="tabHosts">
+        <div class="chips-scroll">
+          <button class="m-chip-btn active h-sub-btn" data-htab="hosts">🕵️ فاحص الهوستات العالمي</button>
+          <button class="m-chip-btn h-sub-btn" data-htab="dns">🛰️ أسرع DNS</button>
+          <button class="m-chip-btn h-sub-btn" data-htab="cdn">☁️ Clean CDN IP</button>
+          <button class="m-chip-btn h-sub-btn" data-htab="payload">🧪 مولّد Payload</button>
+        </div>
+
+        <div class="m-card" id="hSubHosts">
+          <div class="mc-title">🕵️ فاحص الهوستات العالمي (مناسب لكل الشبكات حول العالم)</div>
+          <div class="m-row2">
+            <select id="hostModeSel">
+              <option value="video_social">📺 باقات الفيديو والسوشيال والألعاب</option>
+              <option value="cdn_edu">☁️ شبكات CDN والمنصات التعليمية العالمية</option>
+              <option value="global">🌍 القائمة العالمية الشاملة</option>
+              <option value="custom">🔧 قائمة مخصّصة</option>
+            </select>
+            <input type="number" id="hostMaxInp" value="60" min="10" max="200" />
+          </div>
+          <textarea id="hostCustomTxt" class="hidden" rows="3" dir="ltr" placeholder="أدخل هوستاً في كل سطر..."></textarea>
+          <div class="m-row2">
+            <button class="m-btn primary" id="startHostScanBtn">🔎 بدء الفحص</button>
+            <button class="m-btn danger hidden" id="stopHostScanBtn">⏹️ إيقاف</button>
+          </div>
+          <div class="m-muted" id="hostScanPhaseTxt">جاهز</div>
+          <div class="m-stack" id="hostsResList"></div>
+        </div>
+
+        <div class="m-card hidden" id="hSubDns">
+          <div class="mc-head"><span class="mc-title">🛰️ فحص أسرع خوادم DNS (UDP / TCP / DoH)</span><button class="m-btn cyan sm" id="scanDnsBtn">فحص</button></div>
+          <div class="m-stack" id="dnsResList"></div>
+        </div>
+
+        <div class="m-card hidden" id="hSubCdn">
+          <div class="mc-title">☁️ فحص عناوين Clean CDN IP</div>
+          <div class="m-row2">
+            <select id="cdnProvSel"><option value="cloudflare">Cloudflare</option><option value="fastly">Fastly</option><option value="gcore">Gcore</option></select>
+            <select id="cdnPortSel"><option value="443">443</option><option value="80">80</option><option value="2083">2083</option><option value="8443">8443</option></select>
+          </div>
+          <button class="m-btn primary" id="scanCdnBtn">🔎 فحص الآن</button>
+          <div class="m-stack" id="cdnResList"></div>
+        </div>
+
+        <div class="m-card hidden" id="hSubPayload">
+          <div class="mc-title">🧪 مولّد HTTP Payload التعليمي</div>
+          <div class="m-field"><label>الهوست (Bug Host)</label><input type="text" id="plHostInp" dir="ltr" value="m.youtube.com" /></div>
+          <div class="m-row2">
+            <select id="plMethodSel"><option value="GET">GET</option><option value="HEAD">HEAD</option><option value="CONNECT">CONNECT</option></select>
+            <select id="plStyleSel"><option value="ws_tls">WebSocket + TLS</option><option value="split_front">Split Front-Inject</option><option value="http_direct">HTTP Direct :80</option></select>
+          </div>
+          <button class="m-btn emerald" id="buildPlBtn">⚡ توليد</button>
+          <pre class="log-box" id="plOutBox" dir="ltr"></pre>
+        </div>
+      </section>
+
+      <!-- ============ TAB 5: SETTINGS, SPLIT TUNNEL & LOGS ============ -->
+      <section class="m-tab-view hidden" id="tabSettings">
+        <div class="m-card">
+          <div class="mc-head"><span class="mc-title">📱 تقسيم النفق حسب التطبيقات (Split Tunneling)</span><button class="m-btn outline sm" id="loadAppsBtn">تحميل التطبيقات</button></div>
+          <select id="splitModeSel">
+            <option value="bypass_selected">استثناء التطبيقات المختارة (تخرج مباشر)</option>
+            <option value="only_selected">تمرير التطبيقات المختارة فقط عبر الـ VPN</option>
+          </select>
+          <div class="m-stack" id="appsListBox" style="max-height:190px;overflow-y:auto;"></div>
+          <button class="m-btn primary sm" id="saveSplitBtn">💾 حفظ قائمة التطبيقات</button>
+        </div>
+
+        <div class="m-card">
+          <div class="mc-title">📋 سجل العمليات والتشخيص الحي</div>
+          <pre class="log-box" id="logsBox"></pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom 5-Tab Mobile Navigation Bar -->
+    <nav class="m-bnav">
+      <button class="bnav-btn active" data-mtab="home"><span>🛡️</span><small>الرئيسية</small></button>
+      <button class="bnav-btn" data-mtab="servers"><span>🚀</span><small>الخوادم</small></button>
+      <button class="bnav-btn" data-mtab="academy"><span>🎓</span><small>الأكاديمية</small></button>
+      <button class="bnav-btn pro-only" data-mtab="hosts"><span>🕵️</span><small>الهوستات</small></button>
+      <button class="bnav-btn pro-only" data-mtab="settings"><span>⚙️</span><small>الإعدادات</small></button>
+    </nav>
+  </div>
+
+  <!-- Node Edit Modal -->
+  <div class="modal-bg hidden" id="editModal">
+    <div class="modal-card">
+      <div class="mc-head"><span class="mc-title">✏️ تعديل إعدادات الخادم</span><button class="m-ibtn" id="closeEditBtn">✕</button></div>
+      <input type="hidden" id="edId" />
+      <div class="m-field"><label>Host / IP</label><input type="text" id="edHost" dir="ltr" /></div>
+      <div class="m-field"><label>Port</label><input type="number" id="edPort" dir="ltr" /></div>
+      <div class="m-field"><label>SNI</label><input type="text" id="edSni" dir="ltr" /></div>
+      <div class="m-field"><label>Host Header</label><input type="text" id="edWsHost" dir="ltr" /></div>
+      <div class="m-field"><label>Path</label><input type="text" id="edPath" dir="ltr" /></div>
+      <button class="m-btn emerald" id="saveEditBtn">💾 حفظ التعديل</button>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toastEl"></div>
+  <script src="academy.js"></script>
+  <script src="mobile.js"></script>
+</body>
+</html>
